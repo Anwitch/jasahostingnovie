@@ -6,11 +6,18 @@ $pass = getenv('DB_PASSWORD') ?: '';
 $db   = getenv('DB_NAME')     ?: 'peta_spbu';
 $port = getenv('DB_PORT')     ?: 3306;
 
+// Sediakan PDO
 try {
-    // Gunakan PDO untuk konsistensi dengan modul lainnya
-    $conn = new PDO("mysql:host=$host;port=$port;dbname=$db;charset=utf8", $user, $pass);
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo = new PDO("mysql:host=$host;port=$port;dbname=$db;charset=utf8mb4", $user, $pass);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
-    die("Koneksi ke database gagal: " . $e->getMessage());
+    die("Koneksi PDO gagal: " . $e->getMessage());
 }
+
+// Kembalikan $conn sebagai MySQLi karena banyak script lama bergantung pada mysqli
+$conn = new mysqli($host, $user, $pass, $db, $port);
+if ($conn->connect_error) {
+    die("Koneksi MySQLi gagal: " . $conn->connect_error);
+}
+$conn->set_charset('utf8mb4');
 ?>

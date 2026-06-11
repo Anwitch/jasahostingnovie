@@ -6,19 +6,18 @@ $username = getenv('DB_USER')     ?: 'root';
 $password = getenv('DB_PASSWORD') ?: '';
 $port     = '3306'; // Port internal standar MySQL
 
+// 1. PDO untuk script yang memang menggunakan PDO (misal: api_donasi.php, api_laporan_warga.php)
 try {
-    // Membuat koneksi standar PDO
-    $pdo = new PDO("mysql:host=$host;port=$port;dbname=$dbname;charset=utf8", $username, $password);
-    
-    // Mengatur mode error PDO agar mudah dilacak jika terjadi masalah
+    $pdo = new PDO("mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4", $username, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    
-    // Jika sebelumnya kodemu menggunakan variabel $conn untuk mysqli, 
-    // kita alias-kan $conn menjadi $pdo agar kamu tidak perlu mengubah ratusan baris kode lama di file lain.
-    $conn = $pdo; 
-    
 } catch (PDOException $e) {
-    // Tangkap dan tampilkan error jika koneksi gagal
-    die("Koneksi Database Gagal: " . $e->getMessage());
+    die("Koneksi PDO Gagal: " . $e->getMessage());
 }
+
+// 2. MySQLi untuk script lama yang bergantung pada mysqli (misal: api_kemiskinan.php, api_ibadah.php)
+$conn = new mysqli($host, $username, $password, $dbname, $port);
+if ($conn->connect_error) {
+    die("Koneksi MySQLi Gagal: " . $conn->connect_error);
+}
+$conn->set_charset('utf8mb4');
 ?>
