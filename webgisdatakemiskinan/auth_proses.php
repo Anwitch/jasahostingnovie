@@ -11,11 +11,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         exit;
     }
 
-    $sql  = "SELECT * FROM users WHERE username = :username";
+    $sql  = "SELECT * FROM users WHERE username = ?";
     $stmt = $conn->prepare($sql);
-    $stmt->execute(['username' => $username]);
-    
-    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $user = $result->fetch_assoc();
 
     if ($user && is_array($user)) {
         if (password_verify($password, $user['password'])) {
