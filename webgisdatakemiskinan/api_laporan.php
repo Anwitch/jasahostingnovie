@@ -15,12 +15,13 @@ header('Access-Control-Allow-Origin: *');
 
 // ——— KONEKSI DATABASE ———
 // Sesuaikan dengan konfigurasi Laragon kamu
-$host   = 'localhost';
-$user   = 'root';
-$pass   = '';           // Laragon default: kosong
-$db     = 'webgis_baru';
+$host = getenv('DB_HOST') ?: 'localhost';
+$user = getenv('DB_USER') ?: 'root';
+$pass = getenv('DB_PASSWORD') ?: '';
+$db   = getenv('DB_NAME') ?: 'webgis_baru';
+$port = getenv('DB_PORT') ?: '3306';
 
-$conn = new mysqli($host, $user, $pass, $db);
+$conn = new mysqli($host, $user, $pass, $db, $port);
 if ($conn->connect_error) {
     echo json_encode(['status' => 'error', 'pesan' => 'Koneksi database gagal']);
     exit;

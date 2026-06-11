@@ -14,17 +14,7 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 // KONEKSI DATABASE STANDAR PDO
-$host = 'localhost';
-$dbname = 'webgis_baru'; 
-$username = 'root';
-$password = '';
-
-try {
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    die(json_encode(["error" => "Koneksi Gagal: " . $e->getMessage()]));
-}
+include 'koneksi.php';
 
 // POST request dari form donasi tidak membawa ?aksi=, default ke 'simpan'
 $aksi = $_GET['aksi'] ?? ($_SERVER['REQUEST_METHOD'] === 'POST' ? 'simpan' : 'tampil');

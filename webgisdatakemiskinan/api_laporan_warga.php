@@ -11,19 +11,7 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-$host   = 'localhost';
-$dbname = 'webgis_baru';
-$dbuser = 'root';
-$dbpass = '';
-
-try {
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $dbuser, $dbpass);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    ob_end_clean();
-    echo json_encode(["status" => "error", "pesan" => "Koneksi DB gagal."]);
-    exit;
-}
+include 'koneksi.php';
 
 $aksi      = $_GET['aksi'] ?? '';
 $user_id   = (int)($_SESSION['user_id'] ?? 0);
