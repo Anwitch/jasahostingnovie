@@ -1,8 +1,8 @@
 # 1. Menggunakan base image PHP resmi dengan Apache bawaan yang stabil
 FROM php:8.2-apache
 
-# 2. Install ekstensi PDO MySQL yang wajib diperlukan untuk koneksi database proyek
-RUN docker-php-ext-install pdo pdo_mysql
+# 2. Install ekstensi PDO dan MySQLi yang wajib diperlukan untuk koneksi database proyek
+RUN docker-php-ext-install pdo pdo_mysql mysqli
 
 # 3. Aktifkan modul mod_rewrite Apache (sangat berguna jika nanti memakai file .htaccess atau routing)
 RUN a2enmod rewrite
