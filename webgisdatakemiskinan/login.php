@@ -204,7 +204,7 @@
 
         /* ─── CARD BODY ─── */
         .card-body {
-            padding: 28px 32px 32px;
+            padding: 28px 32px 24px;
         }
 
         /* Error alert */
@@ -343,10 +343,11 @@
 
         /* Info badges */
         .info-row {
-            display: flex; gap: 7px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
         }
         .info-badge {
-            flex: 1;
             background: var(--border-l);
             border: 1px solid var(--border);
             border-radius: var(--r3);
@@ -365,7 +366,7 @@
 
         /* Footer note */
         .card-footer {
-            padding: 14px 32px 18px;
+            padding: 10px 32px 20px;
             border-top: 1px solid var(--border-l);
             text-align: center;
             background: var(--border-l);
@@ -527,6 +528,16 @@
                         </svg>
                     </div>
                     <div class="ib-text"><b>Warga</b>Laporan &amp; peta</div>
+                </div>
+                <div class="info-badge">
+                    <div class="ib-icon" style="background:#F3E8FF">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9333EA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18"/>
+                            <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/>
+                            <path d="M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/>
+                        </svg>
+                    </div>
+                    <div class="ib-text"><b>Pengurus Masjid</b>Kelola bantuan</div>
                 </div>
             </div>
         </div>
