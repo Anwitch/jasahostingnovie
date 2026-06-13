@@ -7,9 +7,10 @@ $nama = $_POST['nama_spbu'];
 $pengelola = $_POST['nama_pengelola'];
 $wa = $_POST['no_wa'];
 $buka_24jam = $_POST['buka_24jam'];
+$alamat_lengkap = $_POST['alamat_lengkap'];
 
 // Query UPDATE untuk mengubah data berdasarkan ID-nya
-$sql = "UPDATE spbu SET nama_spbu='$nama', nama_pengelola='$pengelola', no_wa='$wa', buka_24jam='$buka_24jam' WHERE id='$id'";
+$sql = "UPDATE spbu SET nama_spbu='$nama', nama_pengelola='$pengelola', no_wa='$wa', buka_24jam='$buka_24jam', alamat_lengkap='$alamat_lengkap' WHERE id='$id'";
 
 if ($conn->query($sql) === TRUE) {
     echo "Sukses";
