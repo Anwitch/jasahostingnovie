@@ -1,5 +1,5 @@
 <?php
-$pdo = new PDO('mysql:host=localhost;dbname=webgis_baru;charset=utf8', 'root', '');
+require_once 'koneksi.php';
 $tablesStmt = $pdo->query("SHOW TABLES");
 $tables = $tablesStmt->fetchAll(PDO::FETCH_COLUMN);
 
