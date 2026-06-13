@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  novie-db:
+    image: mariadb:10.6
+    container_name: novie-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: novie_root_secure_pass_789
+    volumes:
+      - novie_mysql_data:/var/lib/mysql
+      - ./database:/tmp/db
+      - ./init-db.sh:/docker-entrypoint-initdb.d/init-db.sh
+
+  novie-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: novie-app
+    restart: unless-stopped
+    environment:
+      DB_HOST: novie-db
+      DB_USER: root
+      DB_PASSWORD: novie_root_secure_pass_789
+    volumes:
+      - novie_uploads:/var/www/html/webgisdatakemiskinan/uploads
+    depends_on:
+      - novie-db
+
+volumes:
+  novie_mysql_data:
+  novie_uploads:
+
+networks:
+  default:
+    name: pba-new_default
+    external: true
